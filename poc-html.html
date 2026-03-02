@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>たびやすみ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ホーム -->
+  <div class="screen active" id="sc-home">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="home-header">
+        <div>
+          <div class="greeting-sub">おかえりなさい</div>
+          <div class="greeting-name">鈴木 光一 さん</div>
+        </div>
+        <div class="avatar">👤</div>
+      </div>
+
+      <div class="cond-card" id="condCard">
+        <div class="cond-label">今日のコンディション</div>
+        <div class="cond-chips">
+          <span class="chip" data-cond="0">絶好調</span>
+          <span class="chip" data-cond="1">普通</span>
+          <span class="chip on" data-cond="2">少し疲れ</span>
+          <span class="chip" data-cond="3">かなり疲れ</span>
+        </div>
+        <div class="cond-msg" id="condMsg">
+          少し疲れ気味ですね。今日は<b>睡眠優先モード</b>がおすすめです。
+        </div>
+      </div>
+
+      <div class="wifi-strip" data-goto="wifi">
+        <span class="ws-icon">📶</span>
+        <div>
+          <div class="ws-title">機内Wi-Fi 無料特典あり</div>
+          <div class="ws-sub">搭乗後タップで自動接続</div>
+        </div>
+        <div class="ws-arr">›</div>
+      </div>
+
+      <div class="sec-label">次のフライト</div>
+      <div class="card flight-card">
+        <div class="fl-top">
+          <div class="fl-code">TB201</div>
+          <span class="tag tag-green">定刻</span>
+        </div>
+        <div class="fl-row">
+          <div><div class="fl-time">08:30</div><div class="fl-port">東京 NRT</div></div>
+          <div class="fl-line">
+            <div class="fl-dur">5h 15m</div>
+            <div class="fl-dot"></div>
+          </div>
+          <div class="ta-right"><div class="fl-time">13:45</div><div class="fl-port">セブ CEB</div></div>
+        </div>
+        <div class="fn-grid">
+          <button class="fn-btn lav" data-goto="sleep">🌙 そらねむ</button>
+          <button class="fn-btn mist" data-goto="book">📖 そらどく</button>
+          <button class="fn-btn rose" data-goto="spa">🌿 スパ</button>
+        </div>
+        <button class="wifi-fl-btn" data-goto="wifi">📶 機内Wi-Fi に接続する</button>
+      </div>
+
+      <div class="sec-label">今日のケアプラン</div>
+      <div class="card care-item" data-goto="sleep">
+        <div class="care-icon lav-bg">🌙</div>
+        <div class="care-body">
+          <div class="care-name">そらねむ</div>
+          <div class="care-desc">睡眠優先モードで疲労を回復</div>
+        </div>
+        <div class="care-sub lav-txt">推奨 120分</div>
+      </div>
+      <div class="card care-item" data-goto="spa">
+        <div class="care-icon rose-bg">🌿</div>
+        <div class="care-body">
+          <div class="care-name">帰国後スパ</div>
+          <div class="care-desc">フルボディリカバリー 60分</div>
+        </div>
+        <div class="care-sub rose-txt">14:45〜予約済</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- そらねむ -->
+  <div class="screen" id="sc-sleep">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="sc-title">🌙 そらねむ</div>
+      <div class="sc-sub">TB201 ・ セブ行き ・ 08:30 発</div>
+
+      <div class="sleep-wrap">
+        <div class="sleep-circle-wrap">
+          <svg width="130" height="130" viewBox="0 0 130 130" class="sleep-svg">
+            <circle cx="65" cy="65" r="56" fill="none" stroke="#f0eef8" stroke-width="7"/>
+            <circle cx="65" cy="65" r="56" fill="none" stroke="#9b8ec4" stroke-width="7"
+              stroke-dasharray="351.8" id="sleepArc" stroke-dashoffset="123.1" stroke-linecap="round"/>
+          </svg>
+          <div class="sleep-inner">
+            <div class="sleep-moon">🌙</div>
+            <div class="sleep-min" id="sleepMin">120</div>
+            <div class="sleep-unit">分</div>
+          </div>
+        </div>
+        <div class="spin-row">
+          <div class="spin-btn" id="slpMinus">−</div>
+          <div class="spin-label">目標睡眠時間</div>
+          <div class="spin-btn" id="slpPlus">＋</div>
+        </div>
+        <div class="wake-label">起床予定時刻 <b class="lav-txt" id="wakeTime">13:15</b>（着陸 30 分前）</div>
+      </div>
+
+      <div class="sec-label">睡眠サウンド</div>
+      <div class="snd-grid">
+        <div class="snd-item on"><div class="snd-icon">🌧️</div><div class="snd-name">雨音</div></div>
+        <div class="snd-item"><div class="snd-icon">🌊</div><div class="snd-name">波の音</div></div>
+        <div class="snd-item locked"><div class="snd-icon">🌿</div><div class="snd-name">森の音</div><div class="locked-label">🔒 プレミアム</div></div>
+        <div class="snd-item locked"><div class="snd-icon">🌫️</div><div class="snd-name">ホワイトノイズ</div><div class="locked-label">🔒 プレミアム</div></div>
+      </div>
+
+      <div class="ai-box lav-ai">
+        <span class="ai-icon">✦</span>
+        <div class="ai-msg" id="sleepAiMsg">疲れ気味のため <b class="lav-txt">120 分の深い睡眠</b>を推奨します。</div>
+      </div>
+
+      <button class="btn-main lav-btn" id="btnStartSleep">🌙　スリープモードを開始する</button>
+    </div>
+  </div>
+
+  <!-- そらどく -->
+  <div class="screen" id="sc-book">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="sc-title">📖 そらどく</div>
+      <div class="sc-sub">フライト 5h 15m ・ 少し疲れ気味</div>
+
+      <div class="ai-box mist-ai">
+        <span class="ai-icon">✦</span>
+        <div>
+          <div class="ai-title mist-txt">AI からの提案</div>
+          <div class="ai-msg">移動中に読めるビジネス書を選びました。新しい視点が、明日の仕事に活きます。</div>
+        </div>
+      </div>
+
+      <div class="sec-label">あなたへのおすすめ</div>
+
+      <div class="card book-card mist-bl">
+        <div class="bk-thumb mist-bg">💼</div>
+        <div class="bk-body">
+          <div class="bk-title">エッセンシャル思考</div>
+          <div class="bk-auth">グレッグ・マキューン ・ 280p</div>
+          <span class="tag mist-tag">思考・習慣</span>
+          <div class="prog-wrap">
+            <div class="prog-meta"><span>読書進捗</span><span>45%</span></div>
+            <div class="prog-bar"><div class="prog-fill mist-fill" style="width:45%"></div></div>
+          </div>
+          <span class="read-btn mist-read-btn">続きを読む</span>
+        </div>
+      </div>
+
+      <div class="card book-card lav-bl">
+        <div class="bk-thumb lav-bg">⏳</div>
+        <div class="bk-body">
+          <div class="bk-title">限りある時間の使い方</div>
+          <div class="bk-auth">オリバー・バークマン ・ 320p</div>
+          <span class="tag lav-tag">時間管理</span>
+          <span class="read-btn lav-read-btn" style="margin-top:10px;">読み始める</span>
+        </div>
+      </div>
+
+      <div class="card book-card sage-bl">
+        <div class="bk-thumb sage-bg">🚀</div>
+        <div class="bk-body">
+          <div class="bk-title">ゼロ・トゥ・ワン</div>
+          <div class="bk-auth">ピーター・ティール ・ 272p</div>
+          <span class="tag sage-tag">起業・経営</span>
+          <span class="read-btn sage-read-btn" style="margin-top:10px;">読み始める</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スパ予約 -->
+  <div class="screen" id="sc-spa">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="sc-title">🌿 空港スパ予約</div>
+      <div class="sc-sub">TB201 ・ 成田空港 ・ 08:30 発</div>
+
+      <div class="promo-bar">
+        <span>✦</span>
+        プレミアム特典：スパ料金が <b>10% OFF</b>
+      </div>
+
+      <div class="seg" id="spaSeg">
+        <button class="seg-btn on">✈️ 搭乗前</button>
+        <button class="seg-btn">🏠 帰国後</button>
+      </div>
+
+      <div class="sec-label">成田空港の施設</div>
+      <div class="card facility-row">
+        <div class="fac-icon">🌿</div>
+        <div class="fac-body">
+          <div class="fac-name">NARITA SPA &amp; WELLNESS</div>
+          <div class="fac-sub">T2・B1F ・ ★ 4.6（312 件）</div>
+        </div>
+        <div class="fac-arr">›</div>
+      </div>
+
+      <div class="sec-label">メニューを選ぶ</div>
+      <div class="menu-item rose-mi selected" data-menu="0">
+        <div class="menu-thumb rose-bg">🌹</div>
+        <div class="menu-body">
+          <div class="menu-name">ヘッド＆ショルダー</div>
+          <span class="tag rose-tag">搭乗前おすすめ</span>
+          <div class="menu-time">所要時間 30 分</div>
+        </div>
+        <div class="menu-price">
+          <div class="price-new rose-txt">¥3,420</div>
+          <div class="price-og">¥3,800</div>
+        </div>
+      </div>
+      <div class="menu-item" data-menu="1">
+        <div class="menu-thumb sage-bg">🌿</div>
+        <div class="menu-body">
+          <div class="menu-name">フルボディリカバリー</div>
+          <span class="tag sage-tag">帰国後おすすめ</span>
+          <div class="menu-time">所要時間 60 分</div>
+        </div>
+        <div class="menu-price">
+          <div class="price-new sage-txt">¥6,120</div>
+          <div class="price-og">¥6,800</div>
+        </div>
+      </div>
+
+      <div class="sec-label">予約可能な時間帯</div>
+      <div class="time-chips" id="timeChips">
+        <span class="tc">06:00〜</span>
+        <span class="tc on">06:15〜</span>
+        <span class="tc">06:30〜</span>
+        <span class="tc">06:45〜</span>
+      </div>
+
+      <button class="btn-main rose-btn" id="btnBookSpa">確認画面へ →</button>
+
+      <!-- 予約完了 -->
+      <div class="spa-done" id="spaDone" style="display:none;">
+        <div class="done-check">✅</div>
+        <div class="done-title">予約完了！</div>
+        <div class="done-sub">NARITA SPA &amp; WELLNESS<br>06:15〜 / ヘッド＆ショルダー</div>
+        <div class="card timeline">
+          <div class="tl-label">📍 当日のながれ</div>
+          <div class="tl-row"><span class="tl-time">06:00</span><span>空港到着・スパ受付（QRコード）</span></div>
+          <div class="tl-row"><span class="tl-time">06:15</span><span>ヘッド＆ショルダー 開始</span></div>
+          <div class="tl-row"><span class="tl-time">06:45</span><span>施術完了 → ゲートへ</span></div>
+          <div class="tl-row"><span class="tl-time">08:30</span><span>TB201 搭乗 ✈️</span></div>
+        </div>
+        <button class="btn-main sage-btn" id="btnSpaReset">続けて予約する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wi-Fi -->
+  <div class="screen" id="sc-wifi">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="sc-title">📶 機内 Wi-Fi</div>
+
+      <div class="wifi-hero" id="wifiHero">
+        <div class="wifi-circle" id="wifiCircle">📶</div>
+        <div class="wifi-status" id="wifiStatus">未接続</div>
+        <div class="wifi-hint" id="wifiHint">下のボタンをタップして接続</div>
+      </div>
+
+      <div id="wifiInfo" style="display:none;">
+        <div class="sec-label">接続情報</div>
+        <div class="card">
+          <div class="info-row"><span class="info-l">ネットワーク</span><span class="info-v">tabiyasumi_TB201</span></div>
+          <div class="info-row"><span class="info-l">速度</span><span class="info-v">最大 25 Mbps（衛星）</span></div>
+          <div class="info-row"><span class="info-l">利用制限</span><span class="info-v">なし（Full）</span></div>
+          <div class="info-row last"><span class="info-l">有効期間</span><span class="info-v">このフライト中</span></div>
+        </div>
+        <div class="sec-label">自動同期中の機能</div>
+        <div class="card sync-item">
+          <div class="sync-icon lav-bg">🌙</div>
+          <div><div class="sync-name">そらねむ</div><div class="sync-desc">睡眠コンテンツを更新中</div></div>
+          <div class="sync-dot"></div>
+        </div>
+        <div class="card sync-item">
+          <div class="sync-icon mist-bg">📖</div>
+          <div><div class="sync-name">そらどく</div><div class="sync-desc">書籍データをオフライン保存中</div></div>
+          <div class="sync-dot"></div>
+        </div>
+      </div>
+
+      <button class="btn-main sage-btn" id="btnWifi">接続する</button>
+    </div>
+  </div>
+
+  <!-- プラン -->
+  <div class="screen" id="sc-plan">
+    <div class="sbar"><span>9:41</span><span>WiFi 87%</span></div>
+    <div class="body">
+      <div class="sc-title">プランを選ぶ</div>
+      <div class="sc-sub">現在のプラン：プレミアム</div>
+
+      <div class="plan-card free-plan">
+        <div class="plan-name">フリープラン</div>
+        <div class="plan-price gray-txt">¥0</div>
+        <div class="plan-sub">まずは試してみる</div>
+        <div class="feat-row"><span class="feat-ck gray-ck">✓</span><span class="feat-l">📖 そらどく</span><span class="feat-v">月 3 冊まで</span></div>
+        <div class="feat-row"><span class="feat-ck gray-ck">✓</span><span class="feat-l">🌙 そらねむ</span><span class="feat-v">基本サウンドのみ</span></div>
+        <div class="feat-row"><span class="feat-ck dash-ck">—</span><span class="feat-l off">📶 機内 Wi-Fi</span><span class="feat-v off">¥1,000 / 便</span></div>
+        <div class="feat-row"><span class="feat-ck dash-ck">—</span><span class="feat-l off">🌿 スパ優待</span><span class="feat-v off">対象外</span></div>
+      </div>
+
+      <div class="plan-card sage-plan current">
+        <div class="current-badge">利用中</div>
+        <div class="plan-name">プレミアムプラン</div>
+        <div class="plan-price sage-txt">¥980</div>
+        <div class="plan-sub">/ 月　おすすめ</div>
+        <div class="feat-row"><span class="feat-ck sage-ck">✓</span><span class="feat-l">📖 そらどく</span><span class="feat-v sage-v">全書籍 無制限</span></div>
+        <div class="feat-row"><span class="feat-ck sage-ck">✓</span><span class="feat-l">🌙 そらねむ</span><span class="feat-v sage-v">全機能 + AI 最適化</span></div>
+        <div class="feat-row"><span class="feat-ck sage-ck">✓</span><span class="feat-l">📶 機内 Wi-Fi</span><span class="feat-v sage-v bold">✦ 無料（対象便）</span></div>
+        <div class="feat-row"><span class="feat-ck sage-ck">✓</span><span class="feat-l">🌿 スパ優待</span><span class="feat-v sage-v">10% OFF</span></div>
+      </div>
+
+      <div class="plan-card mist-plan">
+        <div class="plan-name">ビジネスプラン</div>
+        <div class="plan-price mist-txt">¥1,980</div>
+        <div class="plan-sub">/ 月　法人向け</div>
+        <div class="feat-row"><span class="feat-ck mist-ck">✓</span><span class="feat-l">📖 そらどく</span><span class="feat-v mist-v">全書籍 無制限</span></div>
+        <div class="feat-row"><span class="feat-ck mist-ck">✓</span><span class="feat-l">🌙 そらねむ</span><span class="feat-v mist-v">週次レポート付</span></div>
+        <div class="feat-row"><span class="feat-ck mist-ck">✓</span><span class="feat-l">📶 機内 Wi-Fi</span><span class="feat-v mist-v bold">✦ 全便 完全無料</span></div>
+        <div class="feat-row"><span class="feat-ck mist-ck">✓</span><span class="feat-l">🌿 スパ優待</span><span class="feat-v mist-v">月 3 回無料</span></div>
+        <button class="plan-change-btn mist-btn">このプランに変更する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BottomNav -->
+  <nav class="nav">
+    <button class="nb on" data-sc="home"><span class="ni">🏠</span><span class="nl">ホーム</span></button>
+    <button class="nb" data-sc="sleep"><span class="ni">🌙</span><span class="nl">そらねむ</span></button>
+    <button class="nb" data-sc="book"><span class="ni">📖</span><span class="nl">そらどく</span></button>
+    <button class="nb" data-sc="spa"><span class="ni">🌿</span><span class="nl">スパ</span></button>
+    <button class="nb" data-sc="plan"><span class="ni">✦</span><span class="nl">マイ</span></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
